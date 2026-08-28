@@ -1,0 +1,31 @@
+services:
+  resource-booking-backend:
+    image: ghcr.io/jsramverk-ht26/resource-booking-backend:latest
+    container_name: resource-booking-backend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3002:3002"
+    depends_on:
+      - resource-booking-mongo
+    networks:
+      - resource-booking
+      - once
+
+  resource-booking-mongo:
+    image: mongo:7
+    container_name: resource-booking-mongo
+    restart: unless-stopped
+    volumes:
+      - resource_booking_mongo_data:/data/db
+    networks:
+      - resource-booking
+
+volumes:
+  resource_booking_mongo_data:
+
+networks:
+  resource-booking:
+    driver: bridge
+  once:
+    external: true
