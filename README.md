@@ -32,6 +32,21 @@ docker compose up -d
 | `JWT_EXPIRES_IN` | Token-livslängd (default 7d) |
 | `CORS_ORIGIN` | Tillåtna origins (kommaseparerade) |
 
+## Datamodell
+
+MongoDB-collections som referensimplementationen använder. Studentprojekt kan använda
+samma modell som utgångspunkt och anpassa efter behov.
+
+| Collection | Fält |
+|------------|------|
+| `users` | `email`, `passwordHash`, `role` ('student'\|'admin'), `createdAt` |
+| `resources` | `name`, `type` ('proxmox'\|'maas'\|'openstack'), `description`, `active`, `createdAt` |
+| `bookings` | `resourceId`, `bookedBy` (userId), `startsAt`, `endsAt`, `status` ('confirmed'\|'cancelled'), `createdAt` |
+| `comments` | `bookingId`, `userId`, `userEmail`, `text`, `createdAt` |
+
+Relationer hanteras via ID-referenser (inte inbäddning) — en bokning har ett `resourceId` som
+pekar på en resurs, en kommentar har ett `bookingId` som pekar på en bokning.
+
 ## Tester
 
 ```bash
